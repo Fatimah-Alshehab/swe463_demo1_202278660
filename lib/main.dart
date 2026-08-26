@@ -3,7 +3,7 @@
 // void main() { 
 // runApp( 
 // const MaterialApp( 
-// home: Text('My name is Fatimah Alshehab'), 
+// home: Text('My name is Fatimah Alshehab.'), 
 // ), 
 // ); 
 // } 
@@ -107,59 +107,108 @@
 // } 
 
 //checkpoint 5
-import 'package:flutter/material.dart'; 
+// import 'package:flutter/material.dart'; 
  
-void main() { 
-  runApp(const MyApp()); 
-} 
+// void main() { 
+//   runApp(const MyApp()); 
+// } 
 
-class MyApp extends StatelessWidget { 
-  const MyApp({super.key}); 
+// class MyApp extends StatelessWidget { 
+//   const MyApp({super.key}); 
  
-  @override 
-  Widget build(BuildContext context) { 
-    return MaterialApp( 
-      debugShowCheckedModeBanner: false, 
-      title: 'SWE 463 Demo 1', 
-      home: const HomePage(), 
-    ); 
-  } 
-} 
+//   @override 
+//   Widget build(BuildContext context) { 
+//     return MaterialApp( 
+//       debugShowCheckedModeBanner: false, 
+//       title: 'SWE 463 Demo 1', 
+//       home: const HomePage(), 
+//     ); 
+//   } 
+// } 
  
-class HomePage extends StatelessWidget { 
-  const HomePage({super.key}); 
+// class HomePage extends StatelessWidget { 
+//   const HomePage({super.key}); 
  
-  @override 
-  Widget build(BuildContext context) { 
-    return Scaffold( 
-      appBar: AppBar( 
-        title: const Text('Home Page'), 
-      ), 
-      body: const Center( 
-        child: Text( 
-          'This is the Home Page', 
-          style: TextStyle(fontSize: 24), 
-        ), 
-      ), 
-    ); 
-  } 
-} 
+//   @override 
+//   Widget build(BuildContext context) { 
+//     return Scaffold( 
+//       appBar: AppBar( 
+//         title: const Text('Home Page'), 
+//       ), 
+//       body: const Center( 
+//         child: Text( 
+//           'This is the Home Page', 
+//           style: TextStyle(fontSize: 24), 
+//         ), 
+//       ), 
+//     ); 
+//   } 
+// } 
  
-class LoginPage extends StatelessWidget { 
-  const LoginPage({super.key}); 
+// class LoginPage extends StatelessWidget { 
+//   const LoginPage({super.key}); 
  
-  @override 
-  Widget build(BuildContext context) { 
-    return Scaffold( 
-      appBar: AppBar( 
-        title: const Text('Login Page'), 
-      ), 
-      body: const Center( 
-        child: Text( 
-          'This is the Login Page', 
-          style: TextStyle(fontSize: 24), 
-        ), 
-      ), 
-    ); 
-  } 
-} 
+//   @override 
+//   Widget build(BuildContext context) { 
+//     return Scaffold( 
+//       appBar: AppBar( 
+//         title: const Text('Login Page'), 
+//       ), 
+//       body: const Center( 
+//         child: Text( 
+//           'This is the Login Page', 
+//           style: TextStyle(fontSize: 24), 
+//         ), 
+//       ), 
+//     ); 
+//   } 
+// } 
+
+//checkpoint 6
+
+import 'package:flutter/material.dart';
+
+void main() {
+  runApp(
+    MaterialApp(
+      home: HomePage(),
+    ),
+  );
+}
+
+class HomePage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ElevatedButton(
+          child: Text('Go to Login'),
+          onPressed: () {
+            Navigator.push(
+              context,
+              MaterialPageRoute(
+                builder: (context) => LoginPage(),
+              ),
+            );
+          },
+        ),
+      ),
+    );
+  }
+}
+
+class LoginPage extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: Center(
+        child: ElevatedButton(
+          child: Text('Go to home'),
+          onPressed: () {
+            Navigator.pop(context);
+          },
+        ),
+      ),
+    );
+  }
+}
